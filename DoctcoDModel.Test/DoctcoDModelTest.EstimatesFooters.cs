@@ -27,21 +27,21 @@ namespace DG.DoctcoD.Model.Test
                 //estimatesfooters_name = "XX1",
                 estimatesfooters_doctext = "xxx"
             };
-            Assert.IsFalse(_doctcodModel.EstimatesFooters.CanAdd(t_estimatesfooters));
+            Assert.That(_doctcodModel.EstimatesFooters.CanAdd(t_estimatesfooters), Is.EqualTo(false));
 
             t_estimatesfooters = new estimatesfooters()
             {
                 estimatesfooters_name = "XX1",
                 //estimatesfooters_doctext = "xxx"
             };
-            Assert.IsFalse(_doctcodModel.EstimatesFooters.CanAdd(t_estimatesfooters));
+            Assert.That(_doctcodModel.EstimatesFooters.CanAdd(t_estimatesfooters), Is.EqualTo(false));
 
             t_estimatesfooters = new estimatesfooters()
             {
                 estimatesfooters_name = "XX1",
                 estimatesfooters_doctext = "xxx"
             };
-            Assert.IsTrue(_doctcodModel.EstimatesFooters.CanAdd(t_estimatesfooters));
+            Assert.That(_doctcodModel.EstimatesFooters.CanAdd(t_estimatesfooters), Is.EqualTo(true));
             _doctcodModel.EstimatesFooters.Add(t_estimatesfooters);
 
             t_estimatesfooters = new estimatesfooters()
@@ -49,7 +49,7 @@ namespace DG.DoctcoD.Model.Test
                 estimatesfooters_name = "XX1",
                 estimatesfooters_doctext = "xxx"
             };
-            Assert.IsFalse(_doctcodModel.EstimatesFooters.CanAdd(t_estimatesfooters));
+            Assert.That(_doctcodModel.EstimatesFooters.CanAdd(t_estimatesfooters), Is.EqualTo(false));
 
             t_estimatesfooters = new estimatesfooters()
             {
@@ -60,9 +60,9 @@ namespace DG.DoctcoD.Model.Test
 
             t_estimatesfooters = _doctcodModel.EstimatesFooters.FirstOrDefault(r => r.estimatesfooters_name == "XX1");
             t_estimatesfooters.estimatesfooters_name = "XX2";
-            Assert.IsFalse(_doctcodModel.EstimatesFooters.CanUpdate(t_estimatesfooters));
+            Assert.That(_doctcodModel.EstimatesFooters.CanUpdate(t_estimatesfooters), Is.EqualTo(false));
             t_estimatesfooters.estimatesfooters_name = "XX3";
-            Assert.IsTrue(_doctcodModel.EstimatesFooters.CanUpdate(t_estimatesfooters));
+            Assert.That(_doctcodModel.EstimatesFooters.CanUpdate(t_estimatesfooters), Is.EqualTo(true));
 
             _doctcodModel.EstimatesFooters.Remove(_doctcodModel.EstimatesFooters.List(r => r.estimatesfooters_name == "XX1").ToArray());
             _doctcodModel.EstimatesFooters.Remove(_doctcodModel.EstimatesFooters.List(r => r.estimatesfooters_name == "XX2").ToArray());

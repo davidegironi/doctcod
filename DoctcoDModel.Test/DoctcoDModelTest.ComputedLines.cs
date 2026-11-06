@@ -38,7 +38,7 @@ namespace DG.DoctcoD.Model.Test
                 taxes_id = t_taxes.taxes_id,
                 computedlines_rate = 20
             };
-            Assert.IsFalse(_doctcodModel.ComputedLines.CanAdd(t_computedlines));
+            Assert.That(_doctcodModel.ComputedLines.CanAdd(t_computedlines), Is.EqualTo(false));
 
             t_computedlines = new computedlines()
             {
@@ -47,7 +47,7 @@ namespace DG.DoctcoD.Model.Test
                 taxes_id = t_taxes.taxes_id,
                 computedlines_rate = 20
             };
-            Assert.IsFalse(_doctcodModel.ComputedLines.CanAdd(t_computedlines));
+            Assert.That(_doctcodModel.ComputedLines.CanAdd(t_computedlines), Is.EqualTo(false));
 
             t_computedlines = new computedlines()
             {
@@ -56,7 +56,7 @@ namespace DG.DoctcoD.Model.Test
                 //taxes_id = t_taxes.taxes_id,
                 computedlines_rate = 20
             };
-            Assert.IsTrue(_doctcodModel.ComputedLines.CanAdd(t_computedlines));
+            Assert.That(_doctcodModel.ComputedLines.CanAdd(t_computedlines), Is.EqualTo(true));
 
             t_computedlines = new computedlines()
             {
@@ -65,7 +65,7 @@ namespace DG.DoctcoD.Model.Test
                 taxes_id = -999,
                 computedlines_rate = 20
             };
-            Assert.IsFalse(_doctcodModel.ComputedLines.CanAdd(t_computedlines));
+            Assert.That(_doctcodModel.ComputedLines.CanAdd(t_computedlines), Is.EqualTo(false));
 
             t_computedlines = new computedlines()
             {
@@ -74,7 +74,7 @@ namespace DG.DoctcoD.Model.Test
                 taxes_id = t_taxes.taxes_id,
                 computedlines_rate = 20
             };
-            Assert.IsTrue(_doctcodModel.ComputedLines.CanAdd(t_computedlines));
+            Assert.That(_doctcodModel.ComputedLines.CanAdd(t_computedlines), Is.EqualTo(true));
             _doctcodModel.ComputedLines.Add(t_computedlines);
 
             t_computedlines = new computedlines()
@@ -83,7 +83,7 @@ namespace DG.DoctcoD.Model.Test
                 computedlines_name = "XX1",
                 computedlines_rate = 20
             };
-            Assert.IsFalse(_doctcodModel.ComputedLines.CanAdd(t_computedlines));
+            Assert.That(_doctcodModel.ComputedLines.CanAdd(t_computedlines), Is.EqualTo(false));
 
             t_computedlines = new computedlines()
             {
@@ -95,9 +95,9 @@ namespace DG.DoctcoD.Model.Test
 
             t_computedlines = _doctcodModel.ComputedLines.FirstOrDefault(r => r.computedlines_code == "XX1");
             t_computedlines.computedlines_code = "XX2";
-            Assert.IsFalse(_doctcodModel.ComputedLines.CanUpdate(t_computedlines));
+            Assert.That(_doctcodModel.ComputedLines.CanUpdate(t_computedlines), Is.EqualTo(false));
             t_computedlines.computedlines_code = "XX3";
-            Assert.IsTrue(_doctcodModel.ComputedLines.CanUpdate(t_computedlines));
+            Assert.That(_doctcodModel.ComputedLines.CanUpdate(t_computedlines), Is.EqualTo(true));
 
             _doctcodModel.ComputedLines.Remove(_doctcodModel.ComputedLines.List(r => r.computedlines_code == "XX1").ToArray());
             _doctcodModel.ComputedLines.Remove(_doctcodModel.ComputedLines.List(r => r.computedlines_code == "XX2").ToArray());

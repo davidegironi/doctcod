@@ -67,7 +67,7 @@ namespace DG.DoctcoD.Model.Test
                 estimates_totaldue = 0,
                 estimates_deductiontaxrate = 0
             };
-            Assert.IsFalse(_doctcodModel.Estimates.CanAdd(t_estimates));
+            Assert.That(_doctcodModel.Estimates.CanAdd(t_estimates), Is.EqualTo(false));
 
             t_estimates = new estimates()
             {
@@ -84,7 +84,7 @@ namespace DG.DoctcoD.Model.Test
                 estimates_totaldue = 0,
                 estimates_deductiontaxrate = 0
             };
-            Assert.IsFalse(_doctcodModel.Estimates.CanAdd(t_estimates));
+            Assert.That(_doctcodModel.Estimates.CanAdd(t_estimates), Is.EqualTo(false));
 
             t_estimates = new estimates()
             {
@@ -101,7 +101,7 @@ namespace DG.DoctcoD.Model.Test
                 estimates_totaldue = 0,
                 estimates_deductiontaxrate = 0
             };
-            Assert.IsFalse(_doctcodModel.Estimates.CanAdd(t_estimates));
+            Assert.That(_doctcodModel.Estimates.CanAdd(t_estimates), Is.EqualTo(false));
 
             t_estimates = new estimates()
             {
@@ -118,7 +118,7 @@ namespace DG.DoctcoD.Model.Test
                 estimates_totaldue = 0,
                 estimates_deductiontaxrate = 0
             };
-            Assert.IsFalse(_doctcodModel.Estimates.CanAdd(t_estimates));
+            Assert.That(_doctcodModel.Estimates.CanAdd(t_estimates), Is.EqualTo(false));
 
             t_estimates = new estimates()
             {
@@ -135,7 +135,7 @@ namespace DG.DoctcoD.Model.Test
                 estimates_totaldue = 0,
                 estimates_deductiontaxrate = 0
             };
-            Assert.IsFalse(_doctcodModel.Estimates.CanAdd(t_estimates));
+            Assert.That(_doctcodModel.Estimates.CanAdd(t_estimates), Is.EqualTo(false));
 
             t_estimates = new estimates()
             {
@@ -152,7 +152,7 @@ namespace DG.DoctcoD.Model.Test
                 estimates_totaldue = 0,
                 estimates_deductiontaxrate = 0
             };
-            Assert.IsFalse(_doctcodModel.Estimates.CanAdd(t_estimates));
+            Assert.That(_doctcodModel.Estimates.CanAdd(t_estimates), Is.EqualTo(false));
 
             t_estimates = new estimates()
             {
@@ -169,7 +169,7 @@ namespace DG.DoctcoD.Model.Test
                 estimates_totaldue = 0,
                 estimates_deductiontaxrate = 0
             };
-            Assert.IsFalse(_doctcodModel.Estimates.CanAdd(t_estimates));
+            Assert.That(_doctcodModel.Estimates.CanAdd(t_estimates), Is.EqualTo(false));
 
             t_estimates = new estimates()
             {
@@ -186,7 +186,7 @@ namespace DG.DoctcoD.Model.Test
                 estimates_totaldue = 0,
                 estimates_deductiontaxrate = 0
             };
-            Assert.IsFalse(_doctcodModel.Estimates.CanAdd(t_estimates));
+            Assert.That(_doctcodModel.Estimates.CanAdd(t_estimates), Is.EqualTo(false));
 
             t_estimates = new estimates()
             {
@@ -203,7 +203,7 @@ namespace DG.DoctcoD.Model.Test
                 estimates_totaldue = 0,
                 estimates_deductiontaxrate = 0
             };
-            Assert.IsFalse(_doctcodModel.Estimates.CanAdd(t_estimates));
+            Assert.That(_doctcodModel.Estimates.CanAdd(t_estimates), Is.EqualTo(false));
 
             t_estimates = new estimates()
             {
@@ -220,7 +220,7 @@ namespace DG.DoctcoD.Model.Test
                 estimates_totaldue = 0,
                 estimates_deductiontaxrate = 0
             };
-            Assert.IsFalse(_doctcodModel.Estimates.CanAdd(t_estimates));
+            Assert.That(_doctcodModel.Estimates.CanAdd(t_estimates), Is.EqualTo(false));
 
             t_estimates = new estimates()
             {
@@ -237,7 +237,7 @@ namespace DG.DoctcoD.Model.Test
                 estimates_totaldue = 0,
                 estimates_deductiontaxrate = 0
             };
-            Assert.IsTrue(_doctcodModel.Estimates.CanAdd(t_estimates));
+            Assert.That(_doctcodModel.Estimates.CanAdd(t_estimates), Is.EqualTo(true));
             _doctcodModel.Estimates.Add(t_estimates);
 
             t_estimates = new estimates()
@@ -255,7 +255,7 @@ namespace DG.DoctcoD.Model.Test
                 estimates_totaldue = 0,
                 estimates_deductiontaxrate = 0
             };
-            Assert.IsTrue(_doctcodModel.Estimates.CanAdd(t_estimates));
+            Assert.That(_doctcodModel.Estimates.CanAdd(t_estimates), Is.EqualTo(true));
 
             t_estimates = new estimates()
             {
@@ -272,18 +272,18 @@ namespace DG.DoctcoD.Model.Test
                 estimates_totaldue = 0,
                 estimates_deductiontaxrate = 0
             };
-            Assert.IsTrue(_doctcodModel.Estimates.CanAdd(t_estimates));
+            Assert.That(_doctcodModel.Estimates.CanAdd(t_estimates), Is.EqualTo(true));
             _doctcodModel.Estimates.Add(t_estimates);
 
             t_estimates = _doctcodModel.Estimates.FirstOrDefault(r => r.estimates_number == "XX1" && r.estimates_date == today.Date);
             t_estimates.estimates_number = "XX2";
-            Assert.IsFalse(_doctcodModel.Estimates.CanUpdate(t_estimates));
+            Assert.That(_doctcodModel.Estimates.CanUpdate(t_estimates), Is.EqualTo(false));
             t_estimates.estimates_number = "XX3";
-            Assert.IsTrue(_doctcodModel.Estimates.CanUpdate(t_estimates));
+            Assert.That(_doctcodModel.Estimates.CanUpdate(t_estimates), Is.EqualTo(true));
 
             t_estimates = _doctcodModel.Estimates.FirstOrDefault(r => r.estimates_number == "XX1" && r.estimates_date == today.Date);
             t_estimates.doctors_id = -999;
-            Assert.IsTrue(_doctcodModel.Estimates.CanUpdate(t_estimates));
+            Assert.That(_doctcodModel.Estimates.CanUpdate(t_estimates), Is.EqualTo(true));
 
             _doctcodModel.Estimates.Remove(_doctcodModel.Estimates.List(r => r.estimates_number == "XX1" && r.estimates_date == today.Date).ToArray());
             _doctcodModel.Estimates.Remove(_doctcodModel.Estimates.List(r => r.estimates_number == "XX2" && r.estimates_date == today.Date).ToArray());

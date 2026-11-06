@@ -76,7 +76,7 @@ namespace DG.DoctcoD.Model.Test
                 patientstreatments_price = 10,
                 patientstreatments_taxrate = 0,
             };
-            Assert.IsFalse(_doctcodModel.PatientsTreatments.CanAdd(t_patientstreatments));
+            Assert.That(_doctcodModel.PatientsTreatments.CanAdd(t_patientstreatments), Is.EqualTo(false));
 
             t_patientstreatments = new patientstreatments()
             {
@@ -87,7 +87,7 @@ namespace DG.DoctcoD.Model.Test
                 patientstreatments_price = 10,
                 patientstreatments_taxrate = 0,
             };
-            Assert.IsFalse(_doctcodModel.PatientsTreatments.CanAdd(t_patientstreatments));
+            Assert.That(_doctcodModel.PatientsTreatments.CanAdd(t_patientstreatments), Is.EqualTo(false));
 
             t_patientstreatments = new patientstreatments()
             {
@@ -98,7 +98,7 @@ namespace DG.DoctcoD.Model.Test
                 patientstreatments_price = 10,
                 patientstreatments_taxrate = 0,
             };
-            Assert.IsFalse(_doctcodModel.PatientsTreatments.CanAdd(t_patientstreatments));
+            Assert.That(_doctcodModel.PatientsTreatments.CanAdd(t_patientstreatments), Is.EqualTo(false));
 
             t_patientstreatments = new patientstreatments()
             {
@@ -109,7 +109,7 @@ namespace DG.DoctcoD.Model.Test
                 patientstreatments_price = 10,
                 patientstreatments_taxrate = -10,
             };
-            Assert.IsFalse(_doctcodModel.PatientsTreatments.CanAdd(t_patientstreatments));
+            Assert.That(_doctcodModel.PatientsTreatments.CanAdd(t_patientstreatments), Is.EqualTo(false));
 
             t_patientstreatments = new patientstreatments()
             {
@@ -120,7 +120,7 @@ namespace DG.DoctcoD.Model.Test
                 patientstreatments_price = 10,
                 patientstreatments_taxrate = 0,
             };
-            Assert.IsTrue(_doctcodModel.PatientsTreatments.CanAdd(t_patientstreatments));
+            Assert.That(_doctcodModel.PatientsTreatments.CanAdd(t_patientstreatments), Is.EqualTo(true));
             _doctcodModel.PatientsTreatments.Add(t_patientstreatments);
 
             _doctcodModel.Patients.Remove(_doctcodModel.Patients.List(r => r.patients_name == "XX1" && r.patients_surname == "XX1").ToArray());

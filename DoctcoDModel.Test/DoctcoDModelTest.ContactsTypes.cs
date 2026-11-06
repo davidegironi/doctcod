@@ -28,20 +28,20 @@ namespace DG.DoctcoD.Model.Test
             {
                 //contactstypes_name = "XX1"
             };
-            Assert.IsFalse(_doctcodModel.ContactsTypes.CanAdd(t_contactstypes));
+            Assert.That(_doctcodModel.ContactsTypes.CanAdd(t_contactstypes), Is.EqualTo(false));
 
             t_contactstypes = new contactstypes()
             {
                 contactstypes_name = "XX1"
             };
-            Assert.IsTrue(_doctcodModel.ContactsTypes.CanAdd(t_contactstypes));
+            Assert.That(_doctcodModel.ContactsTypes.CanAdd(t_contactstypes), Is.EqualTo(true));
             _doctcodModel.ContactsTypes.Add(t_contactstypes);
 
             t_contactstypes = new contactstypes()
             {
                 contactstypes_name = "XX1"
             };
-            Assert.IsFalse(_doctcodModel.ContactsTypes.CanAdd(t_contactstypes));
+            Assert.That(_doctcodModel.ContactsTypes.CanAdd(t_contactstypes), Is.EqualTo(false));
 
             t_contactstypes = new contactstypes()
             {
@@ -51,9 +51,9 @@ namespace DG.DoctcoD.Model.Test
 
             t_contactstypes = _doctcodModel.ContactsTypes.FirstOrDefault(r => r.contactstypes_name == "XX1");
             t_contactstypes.contactstypes_name = "XX2";
-            Assert.IsFalse(_doctcodModel.ContactsTypes.CanUpdate(t_contactstypes));
+            Assert.That(_doctcodModel.ContactsTypes.CanUpdate(t_contactstypes), Is.EqualTo(false));
             t_contactstypes.contactstypes_name = "XX3";
-            Assert.IsTrue(_doctcodModel.ContactsTypes.CanUpdate(t_contactstypes));
+            Assert.That(_doctcodModel.ContactsTypes.CanUpdate(t_contactstypes), Is.EqualTo(true));
 
             _doctcodModel.ContactsTypes.Remove(_doctcodModel.ContactsTypes.List(r => r.contactstypes_name == "XX1").ToArray());
             _doctcodModel.ContactsTypes.Remove(_doctcodModel.ContactsTypes.List(r => r.contactstypes_name == "XX2").ToArray());
@@ -97,11 +97,11 @@ namespace DG.DoctcoD.Model.Test
             };
             _doctcodModel.PatientsContacts.Add(t_patientscontacts);
 
-            Assert.IsFalse(_doctcodModel.ContactsTypes.CanRemove(_doctcodModel.ContactsTypes.List(r => r.contactstypes_name == "XX1").ToArray()));
+            Assert.That(_doctcodModel.ContactsTypes.CanRemove(_doctcodModel.ContactsTypes.List(r => r.contactstypes_name == "XX1").ToArray()), Is.EqualTo(false));
 
             _doctcodModel.Patients.Remove(_doctcodModel.Patients.List(r => r.patients_name == "XX1" && r.patients_surname == "XX1").ToArray());
 
-            Assert.IsTrue(_doctcodModel.ContactsTypes.CanRemove(_doctcodModel.ContactsTypes.List(r => r.contactstypes_name == "XX1").ToArray()));
+            Assert.That(_doctcodModel.ContactsTypes.CanRemove(_doctcodModel.ContactsTypes.List(r => r.contactstypes_name == "XX1").ToArray()), Is.EqualTo(true));
 
             _doctcodModel.ContactsTypes.Remove(_doctcodModel.ContactsTypes.List(r => r.contactstypes_name == "XX1").ToArray());
         }
@@ -123,10 +123,10 @@ namespace DG.DoctcoD.Model.Test
             }
 
             contactstypesEMail.contactstypes_name = "test";
-            Assert.IsFalse(_doctcodModel.ContactsTypes.CanUpdate(contactstypesEMail));
+            Assert.That(_doctcodModel.ContactsTypes.CanUpdate(contactstypesEMail), Is.EqualTo(false));
 
             contactstypesEMail = _doctcodModel.ContactsTypes.FirstOrDefault(r => r.contactstypes_name == ContactsTypesRepository.SystemAttributes.EMail.ToString());
-            Assert.IsFalse(_doctcodModel.ContactsTypes.CanRemove(contactstypesEMail));
+            Assert.That(_doctcodModel.ContactsTypes.CanRemove(contactstypesEMail), Is.EqualTo(false));
         }
     }
 }

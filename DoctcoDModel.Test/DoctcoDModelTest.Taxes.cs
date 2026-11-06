@@ -27,21 +27,21 @@ namespace DG.DoctcoD.Model.Test
                 //taxes_name = "XX1",
                 taxes_rate = 20
             };
-            Assert.IsFalse(_doctcodModel.Taxes.CanAdd(t_taxes));
+            Assert.That(_doctcodModel.Taxes.CanAdd(t_taxes), Is.EqualTo(false));
 
             t_taxes = new taxes()
             {
                 taxes_name = "XX1",
                 taxes_rate = -20
             };
-            Assert.IsFalse(_doctcodModel.Taxes.CanAdd(t_taxes));
+            Assert.That(_doctcodModel.Taxes.CanAdd(t_taxes), Is.EqualTo(false));
 
             t_taxes = new taxes()
             {
                 taxes_name = "XX1",
                 taxes_rate = 20
             };
-            Assert.IsTrue(_doctcodModel.Taxes.CanAdd(t_taxes));
+            Assert.That(_doctcodModel.Taxes.CanAdd(t_taxes), Is.EqualTo(true));
             _doctcodModel.Taxes.Add(t_taxes);
 
             t_taxes = new taxes()
@@ -49,7 +49,7 @@ namespace DG.DoctcoD.Model.Test
                 taxes_name = "XX1",
                 taxes_rate = 20
             };
-            Assert.IsFalse(_doctcodModel.Taxes.CanAdd(t_taxes));
+            Assert.That(_doctcodModel.Taxes.CanAdd(t_taxes), Is.EqualTo(false));
 
             t_taxes = new taxes()
             {
@@ -60,9 +60,9 @@ namespace DG.DoctcoD.Model.Test
 
             t_taxes = _doctcodModel.Taxes.FirstOrDefault(r => r.taxes_name == "XX1");
             t_taxes.taxes_name = "XX2";
-            Assert.IsFalse(_doctcodModel.Taxes.CanUpdate(t_taxes));
+            Assert.That(_doctcodModel.Taxes.CanUpdate(t_taxes), Is.EqualTo(false));
             t_taxes.taxes_name = "XX3";
-            Assert.IsTrue(_doctcodModel.Taxes.CanUpdate(t_taxes));
+            Assert.That(_doctcodModel.Taxes.CanUpdate(t_taxes), Is.EqualTo(true));
 
             _doctcodModel.Taxes.Remove(_doctcodModel.Taxes.List(r => r.taxes_name == "XX1").ToArray());
             _doctcodModel.Taxes.Remove(_doctcodModel.Taxes.List(r => r.taxes_name == "XX2").ToArray());

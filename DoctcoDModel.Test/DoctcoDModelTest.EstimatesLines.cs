@@ -110,7 +110,7 @@ namespace DG.DoctcoD.Model.Test
                 estimateslines_istaxesdeductionsable = true,
                 patientstreatments_id = t_patientstreatments.patientstreatments_id
             };
-            Assert.IsTrue(_doctcodModel.EstimatesLines.CanAdd(t_estimateslines));
+            Assert.That(_doctcodModel.EstimatesLines.CanAdd(t_estimateslines), Is.EqualTo(true));
 
             t_estimateslines = new estimateslines()
             {
@@ -123,7 +123,7 @@ namespace DG.DoctcoD.Model.Test
                 estimateslines_istaxesdeductionsable = true,
                 patientstreatments_id = t_patientstreatments.patientstreatments_id
             };
-            Assert.IsFalse(_doctcodModel.EstimatesLines.CanAdd(t_estimateslines));
+            Assert.That(_doctcodModel.EstimatesLines.CanAdd(t_estimateslines), Is.EqualTo(false));
 
             t_estimateslines = new estimateslines()
             {
@@ -136,7 +136,7 @@ namespace DG.DoctcoD.Model.Test
                 estimateslines_istaxesdeductionsable = true,
                 patientstreatments_id = t_patientstreatments.patientstreatments_id
             };
-            Assert.IsFalse(_doctcodModel.EstimatesLines.CanAdd(t_estimateslines));
+            Assert.That(_doctcodModel.EstimatesLines.CanAdd(t_estimateslines), Is.EqualTo(false));
 
             t_estimateslines = new estimateslines()
             {
@@ -149,7 +149,7 @@ namespace DG.DoctcoD.Model.Test
                 estimateslines_istaxesdeductionsable = true,
                 patientstreatments_id = t_patientstreatments.patientstreatments_id
             };
-            Assert.IsFalse(_doctcodModel.EstimatesLines.CanAdd(t_estimateslines));
+            Assert.That(_doctcodModel.EstimatesLines.CanAdd(t_estimateslines), Is.EqualTo(false));
 
             t_estimateslines = new estimateslines()
             {
@@ -162,7 +162,7 @@ namespace DG.DoctcoD.Model.Test
                 estimateslines_istaxesdeductionsable = true,
                 patientstreatments_id = t_patientstreatments.patientstreatments_id
             };
-            Assert.IsFalse(_doctcodModel.EstimatesLines.CanAdd(t_estimateslines));
+            Assert.That(_doctcodModel.EstimatesLines.CanAdd(t_estimateslines), Is.EqualTo(false));
 
             t_estimateslines = new estimateslines()
             {
@@ -175,7 +175,7 @@ namespace DG.DoctcoD.Model.Test
                 estimateslines_istaxesdeductionsable = true,
                 patientstreatments_id = -999
             };
-            Assert.IsFalse(_doctcodModel.EstimatesLines.CanAdd(t_estimateslines));
+            Assert.That(_doctcodModel.EstimatesLines.CanAdd(t_estimateslines), Is.EqualTo(false));
 
             t_estimateslines = new estimateslines()
             {
@@ -188,7 +188,7 @@ namespace DG.DoctcoD.Model.Test
                 estimateslines_istaxesdeductionsable = true,
                 //patientstreatments_id = t_patientstreatments.patientstreatments_id
             };
-            Assert.IsTrue(_doctcodModel.EstimatesLines.CanAdd(t_estimateslines));
+            Assert.That(_doctcodModel.EstimatesLines.CanAdd(t_estimateslines), Is.EqualTo(true));
 
             t_estimateslines = new estimateslines()
             {
@@ -201,7 +201,7 @@ namespace DG.DoctcoD.Model.Test
                 estimateslines_istaxesdeductionsable = true,
                 patientstreatments_id = t_patientstreatments.patientstreatments_id
             };
-            Assert.IsTrue(_doctcodModel.EstimatesLines.CanAdd(t_estimateslines));
+            Assert.That(_doctcodModel.EstimatesLines.CanAdd(t_estimateslines), Is.EqualTo(true));
             _doctcodModel.EstimatesLines.Add(t_estimateslines);
 
             t_estimateslines = new estimateslines()
@@ -215,7 +215,7 @@ namespace DG.DoctcoD.Model.Test
                 estimateslines_istaxesdeductionsable = true,
                 patientstreatments_id = t_patientstreatments.patientstreatments_id
             };
-            Assert.IsTrue(_doctcodModel.EstimatesLines.CanAdd(t_estimateslines));
+            Assert.That(_doctcodModel.EstimatesLines.CanAdd(t_estimateslines), Is.EqualTo(true));
             _doctcodModel.EstimatesLines.Add(t_estimateslines);
 
             t_estimateslines = new estimateslines()
@@ -229,7 +229,7 @@ namespace DG.DoctcoD.Model.Test
                 estimateslines_istaxesdeductionsable = true,
                 patientstreatments_id = t_patientstreatments.patientstreatments_id
             };
-            Assert.IsTrue(_doctcodModel.EstimatesLines.CanAdd(t_estimateslines));
+            Assert.That(_doctcodModel.EstimatesLines.CanAdd(t_estimateslines), Is.EqualTo(true));
             _doctcodModel.EstimatesLines.Add(t_estimateslines);
 
             t_estimateslines = new estimateslines()
@@ -243,13 +243,13 @@ namespace DG.DoctcoD.Model.Test
                 estimateslines_istaxesdeductionsable = true,
                 patientstreatments_id = t_patientstreatments.patientstreatments_id
             };
-            Assert.IsFalse(_doctcodModel.EstimatesLines.CanAdd(t_estimateslines));
+            Assert.That(_doctcodModel.EstimatesLines.CanAdd(t_estimateslines), Is.EqualTo(false));
 
             t_estimateslines = _doctcodModel.EstimatesLines.FirstOrDefault(r => r.estimateslines_code == "XXX");
             t_estimateslines.patientstreatments_id = -999;
-            Assert.IsFalse(_doctcodModel.EstimatesLines.CanUpdate(t_estimateslines));
+            Assert.That(_doctcodModel.EstimatesLines.CanUpdate(t_estimateslines), Is.EqualTo(false));
             t_estimateslines.patientstreatments_id = null;
-            Assert.IsTrue(_doctcodModel.EstimatesLines.CanUpdate(t_estimateslines));
+            Assert.That(_doctcodModel.EstimatesLines.CanUpdate(t_estimateslines), Is.EqualTo(true));
 
             _doctcodModel.Estimates.Remove(_doctcodModel.Estimates.List(r => r.estimates_number == "XX1" && r.estimates_date == today.Date).ToArray());
             _doctcodModel.Patients.Remove(_doctcodModel.Patients.List(r => r.patients_name == "XX1" && r.patients_surname == "XX1").ToArray());

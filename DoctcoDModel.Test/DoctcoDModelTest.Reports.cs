@@ -27,20 +27,20 @@ namespace DG.DoctcoD.Model.Test
                 //reports_name = "XX1",
                 reports_query = "SELECT * FROM reports"
             };
-            Assert.IsFalse(_doctcodModel.Reports.CanAdd(t_reports));
+            Assert.That(_doctcodModel.Reports.CanAdd(t_reports), Is.EqualTo(false));
             t_reports = new reports()
             {
                 reports_name = "XX1",
                 //reports_query = "SELECT * FROM reports"
             };
-            Assert.IsFalse(_doctcodModel.Reports.CanAdd(t_reports));
+            Assert.That(_doctcodModel.Reports.CanAdd(t_reports), Is.EqualTo(false));
 
             t_reports = new reports()
             {
                 reports_name = "XX1",
                 reports_query = "SELECT * FROM reports"
             };
-            Assert.IsTrue(_doctcodModel.Reports.CanAdd(t_reports));
+            Assert.That(_doctcodModel.Reports.CanAdd(t_reports), Is.EqualTo(true));
             _doctcodModel.Reports.Add(t_reports);
 
             t_reports = new reports()
@@ -48,7 +48,7 @@ namespace DG.DoctcoD.Model.Test
                 reports_name = "XX1",
                 reports_query = "SELECT * FROM reports"
             };
-            Assert.IsFalse(_doctcodModel.Reports.CanAdd(t_reports));
+            Assert.That(_doctcodModel.Reports.CanAdd(t_reports), Is.EqualTo(false));
 
             t_reports = new reports()
             {
@@ -59,9 +59,9 @@ namespace DG.DoctcoD.Model.Test
 
             t_reports = _doctcodModel.Reports.FirstOrDefault(r => r.reports_name == "XX1");
             t_reports.reports_name = "XX2";
-            Assert.IsFalse(_doctcodModel.Reports.CanUpdate(t_reports));
+            Assert.That(_doctcodModel.Reports.CanUpdate(t_reports), Is.EqualTo(false));
             t_reports.reports_name = "XX3";
-            Assert.IsTrue(_doctcodModel.Reports.CanUpdate(t_reports));
+            Assert.That(_doctcodModel.Reports.CanUpdate(t_reports), Is.EqualTo(true));
 
             _doctcodModel.Reports.Remove(_doctcodModel.Reports.List(r => r.reports_name == "XX1").ToArray());
             _doctcodModel.Reports.Remove(_doctcodModel.Reports.List(r => r.reports_name == "XX2").ToArray());

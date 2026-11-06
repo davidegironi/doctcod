@@ -27,21 +27,21 @@ namespace DG.DoctcoD.Model.Test
                 //invoicesfooters_name = "XX1",
                 invoicesfooters_doctext = "xxx"
             };
-            Assert.IsFalse(_doctcodModel.InvoicesFooters.CanAdd(t_invoicesfooters));
+            Assert.That(_doctcodModel.InvoicesFooters.CanAdd(t_invoicesfooters), Is.EqualTo(false));
 
             t_invoicesfooters = new invoicesfooters()
             {
                 invoicesfooters_name = "XX1",
                 //invoicesfooters_doctext = "xxx"
             };
-            Assert.IsFalse(_doctcodModel.InvoicesFooters.CanAdd(t_invoicesfooters));
+            Assert.That(_doctcodModel.InvoicesFooters.CanAdd(t_invoicesfooters), Is.EqualTo(false));
 
             t_invoicesfooters = new invoicesfooters()
             {
                 invoicesfooters_name = "XX1",
                 invoicesfooters_doctext = "xxx"
             };
-            Assert.IsTrue(_doctcodModel.InvoicesFooters.CanAdd(t_invoicesfooters));
+            Assert.That(_doctcodModel.InvoicesFooters.CanAdd(t_invoicesfooters), Is.EqualTo(true));
             _doctcodModel.InvoicesFooters.Add(t_invoicesfooters);
 
             t_invoicesfooters = new invoicesfooters()
@@ -49,7 +49,7 @@ namespace DG.DoctcoD.Model.Test
                 invoicesfooters_name = "XX1",
                 invoicesfooters_doctext = "xxx"
             };
-            Assert.IsFalse(_doctcodModel.InvoicesFooters.CanAdd(t_invoicesfooters));
+            Assert.That(_doctcodModel.InvoicesFooters.CanAdd(t_invoicesfooters), Is.EqualTo(false));
 
             t_invoicesfooters = new invoicesfooters()
             {
@@ -60,9 +60,9 @@ namespace DG.DoctcoD.Model.Test
 
             t_invoicesfooters = _doctcodModel.InvoicesFooters.FirstOrDefault(r => r.invoicesfooters_name == "XX1");
             t_invoicesfooters.invoicesfooters_name = "XX2";
-            Assert.IsFalse(_doctcodModel.InvoicesFooters.CanUpdate(t_invoicesfooters));
+            Assert.That(_doctcodModel.InvoicesFooters.CanUpdate(t_invoicesfooters), Is.EqualTo(false));
             t_invoicesfooters.invoicesfooters_name = "XX3";
-            Assert.IsTrue(_doctcodModel.InvoicesFooters.CanUpdate(t_invoicesfooters));
+            Assert.That(_doctcodModel.InvoicesFooters.CanUpdate(t_invoicesfooters), Is.EqualTo(true));
 
             _doctcodModel.InvoicesFooters.Remove(_doctcodModel.InvoicesFooters.List(r => r.invoicesfooters_name == "XX1").ToArray());
             _doctcodModel.InvoicesFooters.Remove(_doctcodModel.InvoicesFooters.List(r => r.invoicesfooters_name == "XX2").ToArray());

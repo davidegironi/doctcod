@@ -42,7 +42,7 @@ namespace DG.DoctcoD.Model.Test
                 patientsnotes_text = "XX",
                 patientsnotes_date = DateTime.Now
             };
-            Assert.IsFalse(_doctcodModel.PatientsNotes.CanAdd(t_patientsnotes));
+            Assert.That(_doctcodModel.PatientsNotes.CanAdd(t_patientsnotes), Is.EqualTo(false));
 
             t_patientsnotes = new patientsnotes()
             {
@@ -50,7 +50,7 @@ namespace DG.DoctcoD.Model.Test
                 //contactstypes_id = t_contactstypes.contactstypes_id,
                 patientsnotes_date = DateTime.Now
             };
-            Assert.IsFalse(_doctcodModel.PatientsNotes.CanAdd(t_patientsnotes));
+            Assert.That(_doctcodModel.PatientsNotes.CanAdd(t_patientsnotes), Is.EqualTo(false));
 
             t_patientsnotes = new patientsnotes()
             {
@@ -58,7 +58,7 @@ namespace DG.DoctcoD.Model.Test
                 patientsnotes_text = "XX",
                 patientsnotes_date = DateTime.Now
             };
-            Assert.IsTrue(_doctcodModel.PatientsNotes.CanAdd(t_patientsnotes));
+            Assert.That(_doctcodModel.PatientsNotes.CanAdd(t_patientsnotes), Is.EqualTo(true));
             _doctcodModel.PatientsNotes.Add(t_patientsnotes);
 
             _doctcodModel.Patients.Remove(_doctcodModel.Patients.List(r => r.patients_name == "XX1" && r.patients_surname == "XX1").ToArray());

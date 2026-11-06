@@ -27,21 +27,21 @@ namespace DG.DoctcoD.Model.Test
                 //paymentstypes_name = "XX1",
                 paymentstypes_doctext = "xxx"
             };
-            Assert.IsFalse(_doctcodModel.PaymentsTypes.CanAdd(t_paymentstypes));
+            Assert.That(_doctcodModel.PaymentsTypes.CanAdd(t_paymentstypes), Is.EqualTo(false));
 
             t_paymentstypes = new paymentstypes()
             {
                 paymentstypes_name = "XX1",
                 //paymentstypes_doctext = "xxx"
             };
-            Assert.IsFalse(_doctcodModel.PaymentsTypes.CanAdd(t_paymentstypes));
+            Assert.That(_doctcodModel.PaymentsTypes.CanAdd(t_paymentstypes), Is.EqualTo(false));
 
             t_paymentstypes = new paymentstypes()
             {
                 paymentstypes_name = "XX1",
                 paymentstypes_doctext = "xxx"
             };
-            Assert.IsTrue(_doctcodModel.PaymentsTypes.CanAdd(t_paymentstypes));
+            Assert.That(_doctcodModel.PaymentsTypes.CanAdd(t_paymentstypes), Is.EqualTo(true));
             _doctcodModel.PaymentsTypes.Add(t_paymentstypes);
 
             t_paymentstypes = new paymentstypes()
@@ -49,7 +49,7 @@ namespace DG.DoctcoD.Model.Test
                 paymentstypes_name = "XX1",
                 paymentstypes_doctext = "xxx"
             };
-            Assert.IsFalse(_doctcodModel.PaymentsTypes.CanAdd(t_paymentstypes));
+            Assert.That(_doctcodModel.PaymentsTypes.CanAdd(t_paymentstypes), Is.EqualTo(false));
 
             t_paymentstypes = new paymentstypes()
             {
@@ -60,9 +60,9 @@ namespace DG.DoctcoD.Model.Test
 
             t_paymentstypes = _doctcodModel.PaymentsTypes.FirstOrDefault(r => r.paymentstypes_name == "XX1");
             t_paymentstypes.paymentstypes_name = "XX2";
-            Assert.IsFalse(_doctcodModel.PaymentsTypes.CanUpdate(t_paymentstypes));
+            Assert.That(_doctcodModel.PaymentsTypes.CanUpdate(t_paymentstypes), Is.EqualTo(false));
             t_paymentstypes.paymentstypes_name = "XX3";
-            Assert.IsTrue(_doctcodModel.PaymentsTypes.CanUpdate(t_paymentstypes));
+            Assert.That(_doctcodModel.PaymentsTypes.CanUpdate(t_paymentstypes), Is.EqualTo(true));
 
             _doctcodModel.PaymentsTypes.Remove(_doctcodModel.PaymentsTypes.List(r => r.paymentstypes_name == "XX1").ToArray());
             _doctcodModel.PaymentsTypes.Remove(_doctcodModel.PaymentsTypes.List(r => r.paymentstypes_name == "XX2").ToArray());

@@ -27,20 +27,20 @@ namespace DG.DoctcoD.Model.Test
             {
                 //addressestypes_name = "XX1"
             };
-            Assert.IsFalse(_doctcodModel.AddressesTypes.CanAdd(t_addressestypes));
+            Assert.That(_doctcodModel.AddressesTypes.CanAdd(t_addressestypes), Is.EqualTo(false));
 
             t_addressestypes = new addressestypes()
             {
                 addressestypes_name = "XX1"
             };
-            Assert.IsTrue(_doctcodModel.AddressesTypes.CanAdd(t_addressestypes));
+            Assert.That(_doctcodModel.AddressesTypes.CanAdd(t_addressestypes), Is.EqualTo(true));
             _doctcodModel.AddressesTypes.Add(t_addressestypes);
 
             t_addressestypes = new addressestypes()
             {
                 addressestypes_name = "XX1"
             };
-            Assert.IsFalse(_doctcodModel.AddressesTypes.CanAdd(t_addressestypes));
+            Assert.That(_doctcodModel.AddressesTypes.CanAdd(t_addressestypes), Is.EqualTo(false));
 
             t_addressestypes = new addressestypes()
             {
@@ -50,9 +50,9 @@ namespace DG.DoctcoD.Model.Test
 
             t_addressestypes = _doctcodModel.AddressesTypes.FirstOrDefault(r => r.addressestypes_name == "XX1");
             t_addressestypes.addressestypes_name = "XX2";
-            Assert.IsFalse(_doctcodModel.AddressesTypes.CanUpdate(t_addressestypes));
+            Assert.That(_doctcodModel.AddressesTypes.CanUpdate(t_addressestypes), Is.EqualTo(false));
             t_addressestypes.addressestypes_name = "XX3";
-            Assert.IsTrue(_doctcodModel.AddressesTypes.CanUpdate(t_addressestypes));
+            Assert.That(_doctcodModel.AddressesTypes.CanUpdate(t_addressestypes), Is.EqualTo(true));
 
             _doctcodModel.AddressesTypes.Remove(_doctcodModel.AddressesTypes.List(r => r.addressestypes_name == "XX1").ToArray());
             _doctcodModel.AddressesTypes.Remove(_doctcodModel.AddressesTypes.List(r => r.addressestypes_name == "XX2").ToArray());
@@ -99,11 +99,11 @@ namespace DG.DoctcoD.Model.Test
             };
             _doctcodModel.PatientsAddresses.Add(t_patientsaddresses);
 
-            Assert.IsFalse(_doctcodModel.AddressesTypes.CanRemove(_doctcodModel.AddressesTypes.List(r => r.addressestypes_name == "XX1").ToArray()));
+            Assert.That(_doctcodModel.AddressesTypes.CanRemove(_doctcodModel.AddressesTypes.List(r => r.addressestypes_name == "XX1").ToArray()), Is.EqualTo(false));
 
             _doctcodModel.Patients.Remove(_doctcodModel.Patients.List(r => r.patients_name == "XX1" && r.patients_surname == "XX1").ToArray());
 
-            Assert.IsTrue(_doctcodModel.AddressesTypes.CanRemove(_doctcodModel.AddressesTypes.List(r => r.addressestypes_name == "XX1").ToArray()));
+            Assert.That(_doctcodModel.AddressesTypes.CanRemove(_doctcodModel.AddressesTypes.List(r => r.addressestypes_name == "XX1").ToArray()), Is.EqualTo(true));
 
             _doctcodModel.AddressesTypes.Remove(_doctcodModel.AddressesTypes.List(r => r.addressestypes_name == "XX1").ToArray());
         }

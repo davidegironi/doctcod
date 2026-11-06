@@ -29,21 +29,21 @@ namespace DG.DoctcoD.Model.Test
                 //patientsattachmentstypes_name = "XX1",
                 patientsattachmentstypes_valueautofunc = PatientsAttachmentsTypesRepository.ValueAutoFuncCode.NUL.ToString()
             };
-            Assert.IsFalse(_doctcodModel.PatientsAttachmentsTypes.CanAdd(t_patientsattachmentstypes));
+            Assert.That(_doctcodModel.PatientsAttachmentsTypes.CanAdd(t_patientsattachmentstypes), Is.EqualTo(false));
 
             t_patientsattachmentstypes = new patientsattachmentstypes()
             {
                 patientsattachmentstypes_name = "XX1",
                 //patientsattachmentstypes_valueautofunc = PatientsAttachmentsTypesRepository.ValueAutoFuncCode.NUL.ToString()
             };
-            Assert.IsFalse(_doctcodModel.PatientsAttachmentsTypes.CanAdd(t_patientsattachmentstypes));
+            Assert.That(_doctcodModel.PatientsAttachmentsTypes.CanAdd(t_patientsattachmentstypes), Is.EqualTo(false));
 
             t_patientsattachmentstypes = new patientsattachmentstypes()
             {
                 patientsattachmentstypes_name = "XX1",
                 patientsattachmentstypes_valueautofunc = PatientsAttachmentsTypesRepository.ValueAutoFuncCode.NUL.ToString()
             };
-            Assert.IsTrue(_doctcodModel.PatientsAttachmentsTypes.CanAdd(t_patientsattachmentstypes));
+            Assert.That(_doctcodModel.PatientsAttachmentsTypes.CanAdd(t_patientsattachmentstypes), Is.EqualTo(true));
             _doctcodModel.PatientsAttachmentsTypes.Add(t_patientsattachmentstypes);
 
             t_patientsattachmentstypes = new patientsattachmentstypes()
@@ -51,7 +51,7 @@ namespace DG.DoctcoD.Model.Test
                 patientsattachmentstypes_name = "XX1",
                 patientsattachmentstypes_valueautofunc = PatientsAttachmentsTypesRepository.ValueAutoFuncCode.NUL.ToString()
             };
-            Assert.IsFalse(_doctcodModel.PatientsAttachmentsTypes.CanAdd(t_patientsattachmentstypes));
+            Assert.That(_doctcodModel.PatientsAttachmentsTypes.CanAdd(t_patientsattachmentstypes), Is.EqualTo(false));
 
             t_patientsattachmentstypes = new patientsattachmentstypes()
             {
@@ -62,9 +62,9 @@ namespace DG.DoctcoD.Model.Test
 
             t_patientsattachmentstypes = _doctcodModel.PatientsAttachmentsTypes.FirstOrDefault(r => r.patientsattachmentstypes_name == "XX1");
             t_patientsattachmentstypes.patientsattachmentstypes_name = "XX2";
-            Assert.IsFalse(_doctcodModel.PatientsAttachmentsTypes.CanUpdate(t_patientsattachmentstypes));
+            Assert.That(_doctcodModel.PatientsAttachmentsTypes.CanUpdate(t_patientsattachmentstypes), Is.EqualTo(false));
             t_patientsattachmentstypes.patientsattachmentstypes_name = "XX3";
-            Assert.IsTrue(_doctcodModel.PatientsAttachmentsTypes.CanUpdate(t_patientsattachmentstypes));
+            Assert.That(_doctcodModel.PatientsAttachmentsTypes.CanUpdate(t_patientsattachmentstypes), Is.EqualTo(true));
 
             _doctcodModel.PatientsAttachmentsTypes.Remove(_doctcodModel.PatientsAttachmentsTypes.List(r => r.patientsattachmentstypes_name == "XX1").ToArray());
             _doctcodModel.PatientsAttachmentsTypes.Remove(_doctcodModel.PatientsAttachmentsTypes.List(r => r.patientsattachmentstypes_name == "XX2").ToArray());
@@ -110,11 +110,11 @@ namespace DG.DoctcoD.Model.Test
             };
             _doctcodModel.PatientsAttachments.Add(t_patientsattachments);
 
-            Assert.IsFalse(_doctcodModel.PatientsAttachmentsTypes.CanRemove(_doctcodModel.PatientsAttachmentsTypes.List(r => r.patientsattachmentstypes_name == "XX1").ToArray()));
+            Assert.That(_doctcodModel.PatientsAttachmentsTypes.CanRemove(_doctcodModel.PatientsAttachmentsTypes.List(r => r.patientsattachmentstypes_name == "XX1").ToArray()), Is.EqualTo(false));
 
             _doctcodModel.Patients.Remove(_doctcodModel.Patients.List(r => r.patients_name == "XX1" && r.patients_surname == "XX1").ToArray());
 
-            Assert.IsTrue(_doctcodModel.PatientsAttachmentsTypes.CanRemove(_doctcodModel.PatientsAttachmentsTypes.List(r => r.patientsattachmentstypes_name == "XX1").ToArray()));
+            Assert.That(_doctcodModel.PatientsAttachmentsTypes.CanRemove(_doctcodModel.PatientsAttachmentsTypes.List(r => r.patientsattachmentstypes_name == "XX1").ToArray()), Is.EqualTo(true));
 
             _doctcodModel.PatientsAttachmentsTypes.Remove(_doctcodModel.PatientsAttachmentsTypes.List(r => r.patientsattachmentstypes_name == "XX1").ToArray());
         }

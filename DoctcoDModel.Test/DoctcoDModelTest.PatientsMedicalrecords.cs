@@ -50,7 +50,7 @@ namespace DG.DoctcoD.Model.Test
                 medicalrecordstypes_id = t_medicalrecordstypes.medicalrecordstypes_id,
                 patientsmedicalrecords_value = "ttt"
             };
-            Assert.IsFalse(_doctcodModel.PatientsMedicalrecords.CanAdd(t_patientsmedicalrecords));
+            Assert.That(_doctcodModel.PatientsMedicalrecords.CanAdd(t_patientsmedicalrecords), Is.EqualTo(false));
 
             t_patientsmedicalrecords = new patientsmedicalrecords()
             {
@@ -58,7 +58,7 @@ namespace DG.DoctcoD.Model.Test
                 //medicalrecordstypes_id = t_medicalrecordstypes.medicalrecordstypes_id,
                 patientsmedicalrecords_value = "ttt"
             };
-            Assert.IsFalse(_doctcodModel.PatientsMedicalrecords.CanAdd(t_patientsmedicalrecords));
+            Assert.That(_doctcodModel.PatientsMedicalrecords.CanAdd(t_patientsmedicalrecords), Is.EqualTo(false));
 
             t_patientsmedicalrecords = new patientsmedicalrecords()
             {
@@ -66,7 +66,7 @@ namespace DG.DoctcoD.Model.Test
                 medicalrecordstypes_id = t_medicalrecordstypes.medicalrecordstypes_id,
                 patientsmedicalrecords_value = "ttt"
             };
-            Assert.IsTrue(_doctcodModel.PatientsMedicalrecords.CanAdd(t_patientsmedicalrecords));
+            Assert.That(_doctcodModel.PatientsMedicalrecords.CanAdd(t_patientsmedicalrecords), Is.EqualTo(true));
             _doctcodModel.PatientsMedicalrecords.Add(t_patientsmedicalrecords);
 
             _doctcodModel.Patients.Remove(_doctcodModel.Patients.List(r => r.patients_name == "XX1" && r.patients_surname == "XX1").ToArray());

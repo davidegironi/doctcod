@@ -64,7 +64,7 @@ namespace DG.DoctcoD.Model.Test
                 treatmentspriceslists_id = t_treatmentspriceslists.treatmentspriceslists_id,
                 treatmentsprices_price = 10
             };
-            Assert.IsFalse(_doctcodModel.TreatmentsPrices.CanAdd(t_treatmentsprices));
+            Assert.That(_doctcodModel.TreatmentsPrices.CanAdd(t_treatmentsprices), Is.EqualTo(false));
 
             t_treatmentsprices = new treatmentsprices()
             {
@@ -72,7 +72,7 @@ namespace DG.DoctcoD.Model.Test
                 //treatmentspriceslists_id = t_treatmentspriceslists.treatmentspriceslists_id,
                 treatmentsprices_price = 10
             };
-            Assert.IsFalse(_doctcodModel.TreatmentsPrices.CanAdd(t_treatmentsprices));
+            Assert.That(_doctcodModel.TreatmentsPrices.CanAdd(t_treatmentsprices), Is.EqualTo(false));
 
             t_treatmentsprices = new treatmentsprices()
             {
@@ -80,7 +80,7 @@ namespace DG.DoctcoD.Model.Test
                 treatmentspriceslists_id = t_treatmentspriceslists.treatmentspriceslists_id,
                 treatmentsprices_price = 10
             };
-            Assert.IsTrue(_doctcodModel.TreatmentsPrices.CanAdd(t_treatmentsprices));
+            Assert.That(_doctcodModel.TreatmentsPrices.CanAdd(t_treatmentsprices), Is.EqualTo(true));
             _doctcodModel.TreatmentsPrices.Add(t_treatmentsprices);
 
             t_treatmentsprices = new treatmentsprices()
@@ -89,7 +89,7 @@ namespace DG.DoctcoD.Model.Test
                 treatmentspriceslists_id = t_treatmentspriceslists.treatmentspriceslists_id,
                 treatmentsprices_price = 10
             };
-            Assert.IsFalse(_doctcodModel.TreatmentsPrices.CanAdd(t_treatmentsprices));
+            Assert.That(_doctcodModel.TreatmentsPrices.CanAdd(t_treatmentsprices), Is.EqualTo(false));
 
             t_treatmentsprices = new treatmentsprices()
             {
@@ -97,7 +97,7 @@ namespace DG.DoctcoD.Model.Test
                 treatmentspriceslists_id = t_treatmentspriceslists.treatmentspriceslists_id,
                 treatmentsprices_price = 20
             };
-            Assert.IsTrue(_doctcodModel.TreatmentsPrices.CanAdd(t_treatmentsprices));
+            Assert.That(_doctcodModel.TreatmentsPrices.CanAdd(t_treatmentsprices), Is.EqualTo(true));
             _doctcodModel.TreatmentsPrices.Add(t_treatmentsprices);
 
             _doctcodModel.Treatments.Remove(_doctcodModel.Treatments.List(r => r.treatments_code == "XX1").ToArray());

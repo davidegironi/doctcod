@@ -28,14 +28,14 @@ namespace DG.DoctcoD.Model.Test
                 //treatmentspriceslists_name = "XX1",
                 treatmentspriceslists_multiplier = 1
             };
-            Assert.IsFalse(_doctcodModel.TreatmentsPricesLists.CanAdd(t_treatmentspriceslists));
+            Assert.That(_doctcodModel.TreatmentsPricesLists.CanAdd(t_treatmentspriceslists), Is.EqualTo(false));
 
             t_treatmentspriceslists = new treatmentspriceslists()
             {
                 treatmentspriceslists_name = "XX1",
                 treatmentspriceslists_multiplier = 1
             };
-            Assert.IsTrue(_doctcodModel.TreatmentsPricesLists.CanAdd(t_treatmentspriceslists));
+            Assert.That(_doctcodModel.TreatmentsPricesLists.CanAdd(t_treatmentspriceslists), Is.EqualTo(true));
             _doctcodModel.TreatmentsPricesLists.Add(t_treatmentspriceslists);
 
             t_treatmentspriceslists = new treatmentspriceslists()
@@ -43,7 +43,7 @@ namespace DG.DoctcoD.Model.Test
                 treatmentspriceslists_name = "XX1",
                 treatmentspriceslists_multiplier = 1
             };
-            Assert.IsFalse(_doctcodModel.TreatmentsPricesLists.CanAdd(t_treatmentspriceslists));
+            Assert.That(_doctcodModel.TreatmentsPricesLists.CanAdd(t_treatmentspriceslists), Is.EqualTo(false));
 
             t_treatmentspriceslists = new treatmentspriceslists()
             {
@@ -54,9 +54,9 @@ namespace DG.DoctcoD.Model.Test
 
             t_treatmentspriceslists = _doctcodModel.TreatmentsPricesLists.FirstOrDefault(r => r.treatmentspriceslists_name == "XX1");
             t_treatmentspriceslists.treatmentspriceslists_name = "XX2";
-            Assert.IsFalse(_doctcodModel.TreatmentsPricesLists.CanUpdate(t_treatmentspriceslists));
+            Assert.That(_doctcodModel.TreatmentsPricesLists.CanUpdate(t_treatmentspriceslists), Is.EqualTo(false));
             t_treatmentspriceslists.treatmentspriceslists_name = "XX3";
-            Assert.IsTrue(_doctcodModel.TreatmentsPricesLists.CanUpdate(t_treatmentspriceslists));
+            Assert.That(_doctcodModel.TreatmentsPricesLists.CanUpdate(t_treatmentspriceslists), Is.EqualTo(true));
 
             _doctcodModel.TreatmentsPricesLists.Remove(_doctcodModel.TreatmentsPricesLists.List(r => r.treatmentspriceslists_name == "XX1").ToArray());
             _doctcodModel.TreatmentsPricesLists.Remove(_doctcodModel.TreatmentsPricesLists.List(r => r.treatmentspriceslists_name == "XX2").ToArray());

@@ -28,20 +28,20 @@ namespace DG.DoctcoD.Model.Test
             {
                 //patientsattributestypes_name = "XX1"
             };
-            Assert.IsFalse(_doctcodModel.PatientsAttributesTypes.CanAdd(t_patientsattributestypes));
+            Assert.That(_doctcodModel.PatientsAttributesTypes.CanAdd(t_patientsattributestypes), Is.EqualTo(false));
 
             t_patientsattributestypes = new patientsattributestypes()
             {
                 patientsattributestypes_name = "XX1"
             };
-            Assert.IsTrue(_doctcodModel.PatientsAttributesTypes.CanAdd(t_patientsattributestypes));
+            Assert.That(_doctcodModel.PatientsAttributesTypes.CanAdd(t_patientsattributestypes), Is.EqualTo(true));
             _doctcodModel.PatientsAttributesTypes.Add(t_patientsattributestypes);
 
             t_patientsattributestypes = new patientsattributestypes()
             {
                 patientsattributestypes_name = "XX1"
             };
-            Assert.IsFalse(_doctcodModel.PatientsAttributesTypes.CanAdd(t_patientsattributestypes));
+            Assert.That(_doctcodModel.PatientsAttributesTypes.CanAdd(t_patientsattributestypes), Is.EqualTo(false));
 
             t_patientsattributestypes = new patientsattributestypes()
             {
@@ -51,14 +51,14 @@ namespace DG.DoctcoD.Model.Test
 
             t_patientsattributestypes = _doctcodModel.PatientsAttributesTypes.FirstOrDefault(r => r.patientsattributestypes_name == "XX1");
             t_patientsattributestypes.patientsattributestypes_name = "XX2";
-            Assert.IsFalse(_doctcodModel.PatientsAttributesTypes.CanUpdate(t_patientsattributestypes));
+            Assert.That(_doctcodModel.PatientsAttributesTypes.CanUpdate(t_patientsattributestypes), Is.EqualTo(false));
             t_patientsattributestypes.patientsattributestypes_name = "XX3";
-            Assert.IsTrue(_doctcodModel.PatientsAttributesTypes.CanUpdate(t_patientsattributestypes));
+            Assert.That(_doctcodModel.PatientsAttributesTypes.CanUpdate(t_patientsattributestypes), Is.EqualTo(true));
 
             _doctcodModel.PatientsAttributesTypes.Remove(_doctcodModel.PatientsAttributesTypes.List(r => r.patientsattributestypes_name == "XX1").ToArray());
             _doctcodModel.PatientsAttributesTypes.Remove(_doctcodModel.PatientsAttributesTypes.List(r => r.patientsattributestypes_name == "XX2").ToArray());
         }
-        
+
         [Test]
         public void PatientsAttributesTypes_Test2()
         {
@@ -97,15 +97,15 @@ namespace DG.DoctcoD.Model.Test
             };
             _doctcodModel.PatientsAttributes.Add(t_patientsattributes);
 
-            Assert.IsFalse(_doctcodModel.PatientsAttributesTypes.CanRemove(_doctcodModel.PatientsAttributesTypes.List(r => r.patientsattributestypes_name == "XX1").ToArray()));
+            Assert.That(_doctcodModel.PatientsAttributesTypes.CanRemove(_doctcodModel.PatientsAttributesTypes.List(r => r.patientsattributestypes_name == "XX1").ToArray()), Is.EqualTo(false));
 
             _doctcodModel.Patients.Remove(_doctcodModel.Patients.List(r => r.patients_name == "XX1" && r.patients_surname == "XX1").ToArray());
 
-            Assert.IsTrue(_doctcodModel.PatientsAttributesTypes.CanRemove(_doctcodModel.PatientsAttributesTypes.List(r => r.patientsattributestypes_name == "XX1").ToArray()));
+            Assert.That(_doctcodModel.PatientsAttributesTypes.CanRemove(_doctcodModel.PatientsAttributesTypes.List(r => r.patientsattributestypes_name == "XX1").ToArray()), Is.EqualTo(true));
 
             _doctcodModel.PatientsAttributesTypes.Remove(_doctcodModel.PatientsAttributesTypes.List(r => r.patientsattributestypes_name == "XX1").ToArray());
         }
-        
+
         [Test]
         public void PatientsAttributesTypes_Test3()
         {
@@ -123,10 +123,10 @@ namespace DG.DoctcoD.Model.Test
             }
 
             patientsattributestypesSendAppointmentsReminder.patientsattributestypes_name = "test";
-            Assert.IsFalse(_doctcodModel.PatientsAttributesTypes.CanUpdate(patientsattributestypesSendAppointmentsReminder));
+            Assert.That(_doctcodModel.PatientsAttributesTypes.CanUpdate(patientsattributestypesSendAppointmentsReminder), Is.EqualTo(false));
 
             patientsattributestypesSendAppointmentsReminder = _doctcodModel.PatientsAttributesTypes.FirstOrDefault(r => r.patientsattributestypes_name == PatientsAttributesTypesRepository.SystemAttributes.SendAppointmentsReminder.ToString());
-            Assert.IsFalse(_doctcodModel.PatientsAttributesTypes.CanRemove(patientsattributestypesSendAppointmentsReminder));
+            Assert.That(_doctcodModel.PatientsAttributesTypes.CanRemove(patientsattributestypesSendAppointmentsReminder), Is.EqualTo(false));
         }
     }
 }

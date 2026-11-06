@@ -27,21 +27,21 @@ namespace DG.DoctcoD.Model.Test
                 //descriptiontemplatestreatments_name = "XX1",
                 descriptiontemplatestreatments_template = "Template description"
             };
-            Assert.IsFalse(_doctcodModel.DescriptiontemplatesTreatments.CanAdd(t_decriptiontemplatestreatments));
+            Assert.That(_doctcodModel.DescriptiontemplatesTreatments.CanAdd(t_decriptiontemplatestreatments), Is.EqualTo(false));
 
             t_decriptiontemplatestreatments = new descriptiontemplatestreatments()
             {
                 descriptiontemplatestreatments_name = "XX1",
                 //descriptiontemplatestreatments_template = "Template description"
             };
-            Assert.IsFalse(_doctcodModel.DescriptiontemplatesTreatments.CanAdd(t_decriptiontemplatestreatments));
+            Assert.That(_doctcodModel.DescriptiontemplatesTreatments.CanAdd(t_decriptiontemplatestreatments), Is.EqualTo(false));
 
             t_decriptiontemplatestreatments = new descriptiontemplatestreatments()
             {
                 descriptiontemplatestreatments_name = "XX1",
                 descriptiontemplatestreatments_template = "Template description"
             };
-            Assert.IsTrue(_doctcodModel.DescriptiontemplatesTreatments.CanAdd(t_decriptiontemplatestreatments));
+            Assert.That(_doctcodModel.DescriptiontemplatesTreatments.CanAdd(t_decriptiontemplatestreatments), Is.EqualTo(true));
             _doctcodModel.DescriptiontemplatesTreatments.Add(t_decriptiontemplatestreatments);
 
             t_decriptiontemplatestreatments = new descriptiontemplatestreatments()
@@ -49,7 +49,7 @@ namespace DG.DoctcoD.Model.Test
                 descriptiontemplatestreatments_name = "XX1",
                 descriptiontemplatestreatments_template = "Template description"
             };
-            Assert.IsFalse(_doctcodModel.DescriptiontemplatesTreatments.CanAdd(t_decriptiontemplatestreatments));
+            Assert.That(_doctcodModel.DescriptiontemplatesTreatments.CanAdd(t_decriptiontemplatestreatments), Is.EqualTo(false));
 
             t_decriptiontemplatestreatments = new descriptiontemplatestreatments()
             {
@@ -60,9 +60,9 @@ namespace DG.DoctcoD.Model.Test
 
             t_decriptiontemplatestreatments = _doctcodModel.DescriptiontemplatesTreatments.FirstOrDefault(r => r.descriptiontemplatestreatments_name == "XX1");
             t_decriptiontemplatestreatments.descriptiontemplatestreatments_name = "XX2";
-            Assert.IsFalse(_doctcodModel.DescriptiontemplatesTreatments.CanUpdate(t_decriptiontemplatestreatments));
+            Assert.That(_doctcodModel.DescriptiontemplatesTreatments.CanUpdate(t_decriptiontemplatestreatments), Is.EqualTo(false));
             t_decriptiontemplatestreatments.descriptiontemplatestreatments_name = "XX3";
-            Assert.IsTrue(_doctcodModel.DescriptiontemplatesTreatments.CanUpdate(t_decriptiontemplatestreatments));
+            Assert.That(_doctcodModel.DescriptiontemplatesTreatments.CanUpdate(t_decriptiontemplatestreatments), Is.EqualTo(true));
 
             _doctcodModel.DescriptiontemplatesTreatments.Remove(_doctcodModel.DescriptiontemplatesTreatments.List(r => r.descriptiontemplatestreatments_name == "XX1").ToArray());
             _doctcodModel.DescriptiontemplatesTreatments.Remove(_doctcodModel.DescriptiontemplatesTreatments.List(r => r.descriptiontemplatestreatments_name == "XX2").ToArray());

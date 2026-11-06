@@ -26,20 +26,20 @@ namespace DG.DoctcoD.Model.Test
             {
                 //treatmentstypes_name = "XX1"
             };
-            Assert.IsFalse(_doctcodModel.TreatmentsTypes.CanAdd(t_treatmentstypes));
+            Assert.That(_doctcodModel.TreatmentsTypes.CanAdd(t_treatmentstypes), Is.EqualTo(false));
 
             t_treatmentstypes = new treatmentstypes()
             {
                 treatmentstypes_name = "XX1"
             };
-            Assert.IsTrue(_doctcodModel.TreatmentsTypes.CanAdd(t_treatmentstypes));
+            Assert.That(_doctcodModel.TreatmentsTypes.CanAdd(t_treatmentstypes), Is.EqualTo(true));
             _doctcodModel.TreatmentsTypes.Add(t_treatmentstypes);
 
             t_treatmentstypes = new treatmentstypes()
             {
                 treatmentstypes_name = "XX1"
             };
-            Assert.IsFalse(_doctcodModel.TreatmentsTypes.CanAdd(t_treatmentstypes));
+            Assert.That(_doctcodModel.TreatmentsTypes.CanAdd(t_treatmentstypes), Is.EqualTo(false));
 
             t_treatmentstypes = new treatmentstypes()
             {
@@ -49,9 +49,9 @@ namespace DG.DoctcoD.Model.Test
 
             t_treatmentstypes = _doctcodModel.TreatmentsTypes.FirstOrDefault(r => r.treatmentstypes_name == "XX1");
             t_treatmentstypes.treatmentstypes_name = "XX2";
-            Assert.IsFalse(_doctcodModel.TreatmentsTypes.CanUpdate(t_treatmentstypes));
+            Assert.That(_doctcodModel.TreatmentsTypes.CanUpdate(t_treatmentstypes), Is.EqualTo(false));
             t_treatmentstypes.treatmentstypes_name = "XX3";
-            Assert.IsTrue(_doctcodModel.TreatmentsTypes.CanUpdate(t_treatmentstypes));
+            Assert.That(_doctcodModel.TreatmentsTypes.CanUpdate(t_treatmentstypes), Is.EqualTo(true));
 
             _doctcodModel.TreatmentsTypes.Remove(_doctcodModel.TreatmentsTypes.List(r => r.treatmentstypes_name == "XX1").ToArray());
             _doctcodModel.TreatmentsTypes.Remove(_doctcodModel.TreatmentsTypes.List(r => r.treatmentstypes_name == "XX2").ToArray());
@@ -92,11 +92,11 @@ namespace DG.DoctcoD.Model.Test
             };
             _doctcodModel.Treatments.Add(t_treatments);
 
-            Assert.IsFalse(_doctcodModel.TreatmentsTypes.CanRemove(_doctcodModel.TreatmentsTypes.List(r => r.treatmentstypes_name == "XX1").ToArray()));
+            Assert.That(_doctcodModel.TreatmentsTypes.CanRemove(_doctcodModel.TreatmentsTypes.List(r => r.treatmentstypes_name == "XX1").ToArray()), Is.EqualTo(false));
 
             _doctcodModel.Treatments.Remove(_doctcodModel.Treatments.List(r => r.treatments_code == "XX1").ToArray());
 
-            Assert.IsTrue(_doctcodModel.TreatmentsTypes.CanRemove(_doctcodModel.TreatmentsTypes.List(r => r.treatmentstypes_name == "XX1").ToArray()));
+            Assert.That(_doctcodModel.TreatmentsTypes.CanRemove(_doctcodModel.TreatmentsTypes.List(r => r.treatmentstypes_name == "XX1").ToArray()), Is.EqualTo(true));
 
             _doctcodModel.TreatmentsTypes.Remove(_doctcodModel.TreatmentsTypes.List(r => r.treatmentstypes_name == "XX1").ToArray());
             _doctcodModel.Taxes.Remove(_doctcodModel.Taxes.List(r => r.taxes_name == "XX1").ToArray());
