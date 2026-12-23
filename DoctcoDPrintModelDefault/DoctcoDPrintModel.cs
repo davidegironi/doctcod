@@ -17,7 +17,6 @@ using System.Web.Script.Serialization;
 
 namespace DG.DoctcoD
 {
-
     public class DoctcoDPrintModel : IDoctcoDPrintModel
     {
         /// <summary>

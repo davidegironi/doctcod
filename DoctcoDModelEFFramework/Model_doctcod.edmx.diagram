@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="daf6df632c4f44cda226860f7596fe42" Name="Diagram1">
+        <EntityTypeShape EntityType="doctcodModel.addressestypes" Width="1.5" PointX="3" PointY="32.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="doctcodModel.appointments" Width="1.5" PointX="5.25" PointY="23.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="doctcodModel.computedlines" Width="1.5" PointX="3.75" PointY="14.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="doctcodModel.contactstypes" Width="1.5" PointX="9" PointY="32.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="doctcodModel.descriptiontemplatestreatments" Width="1.5" PointX="0.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="doctcodModel.doctors" Width="1.5" PointX="3" PointY="7.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="doctcodModel.estimates" Width="1.5" PointX="8.25" PointY="22.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="doctcodModel.estimatesfooters" Width="1.5" PointX="2.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="doctcodModel.estimateslines" Width="1.5" PointX="13.5" PointY="27.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="doctcodModel.invoices" Width="1.5" PointX="5.25" PointY="17.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="doctcodModel.invoicesfooters" Width="1.5" PointX="0.75" PointY="3.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="doctcodModel.invoiceslines" Width="1.5" PointX="13.5" PointY="23.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="doctcodModel.medicalrecordstypes" Width="1.5" PointX="9" PointY="16.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="doctcodModel.patients" Width="1.5" PointX="3" PointY="21.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="doctcodModel.patientsaddresses" Width="1.5" PointX="5.25" PointY="27.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="doctcodModel.patientsattachments" Width="1.5" PointX="8.25" PointY="18.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="doctcodModel.patientsattachmentstypes" Width="1.5" PointX="6" PointY="15" IsExpanded="true" />
+        <EntityTypeShape EntityType="doctcodModel.patientsattributes" Width="1.5" PointX="8.25" PointY="28.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="doctcodModel.patientsattributestypes" Width="1.5" PointX="6" PointY="31.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="doctcodModel.patientscontacts" Width="1.5" PointX="11.25" PointY="23.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="doctcodModel.patientsmedicalrecords" Width="1.5" PointX="11.25" PointY="19.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="doctcodModel.patientsnotes" Width="1.5" PointX="5.25" PointY="53.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="doctcodModel.patientstreatments" Width="1.5" PointX="11.25" PointY="27.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="doctcodModel.payments" Width="1.5" PointX="5.25" PointY="61.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="doctcodModel.paymentstypes" Width="1.5" PointX="2.75" PointY="3.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="doctcodModel.reports" Width="1.5" PointX="4.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="doctcodModel.rooms" Width="1.5" PointX="3" PointY="29" IsExpanded="true" />
+        <EntityTypeShape EntityType="doctcodModel.sysdiagrams" Width="1.5" PointX="4.75" PointY="3.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="doctcodModel.taxes" Width="1.5" PointX="1.5" PointY="14.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="doctcodModel.taxesdeductions" Width="1.5" PointX="6.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="doctcodModel.treatments" Width="1.5" PointX="0.75" PointY="18.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="doctcodModel.treatmentsprices" Width="1.5" PointX="3" PointY="18.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="doctcodModel.treatmentspriceslists" Width="1.5" PointX="0.75" PointY="23.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="doctcodModel.treatmentstypes" Width="1.5" PointX="1.5" PointY="11.5" IsExpanded="true" />
+        <AssociationConnector Association="doctcodModel.FK_patientsaddresses_addressestypes" ManuallyRouted="false" />
+        <AssociationConnector Association="doctcodModel.FK_appointments_doctors" ManuallyRouted="false" />
+        <AssociationConnector Association="doctcodModel.FK_appointments_patients" ManuallyRouted="false" />
+        <AssociationConnector Association="doctcodModel.FK_appointments_rooms" ManuallyRouted="false" />
+        <AssociationConnector Association="doctcodModel.FK_computedlines_taxes" ManuallyRouted="false" />
+        <AssociationConnector Association="doctcodModel.FK_patientscontacts_contactstypes" ManuallyRouted="false" />
+        <AssociationConnector Association="doctcodModel.FK_estimates_doctors" ManuallyRouted="false" />
+        <AssociationConnector Association="doctcodModel.FK_invoices_doctors" ManuallyRouted="false" />
+        <AssociationConnector Association="doctcodModel.FK_patientstreatments_doctors" ManuallyRouted="false" />
+        <AssociationConnector Association="doctcodModel.FK_estimates_invoices" ManuallyRouted="false" />
+        <AssociationConnector Association="doctcodModel.FK_estimates_patients" ManuallyRouted="false" />
+        <AssociationConnector Association="doctcodModel.FK_estimateslines_estimates" ManuallyRouted="false" />
+        <AssociationConnector Association="doctcodModel.FK_estimateslines_patientstreatments" ManuallyRouted="false" />
+        <AssociationConnector Association="doctcodModel.FK_invoices_patients" ManuallyRouted="false" />
+        <AssociationConnector Association="doctcodModel.FK_invoiceslines_invoices" ManuallyRouted="false" />
+        <AssociationConnector Association="doctcodModel.FK_invoiceslines_patientstreatments" ManuallyRouted="false" />
+        <AssociationConnector Association="doctcodModel.FK_patientsmedicalrecords_medicalrecordstypes" ManuallyRouted="false" />
+        <AssociationConnector Association="doctcodModel.FK_patients_treatmentspriceslists" ManuallyRouted="false" />
+        <AssociationConnector Association="doctcodModel.FK_patientsaddresses_patients" ManuallyRouted="false" />
+        <AssociationConnector Association="doctcodModel.FK_patientsattachments_patients" ManuallyRouted="false" />
+        <AssociationConnector Association="doctcodModel.FK_patientsattributes_patients" ManuallyRouted="false" />
+        <AssociationConnector Association="doctcodModel.FK_patientscontacts_patients" ManuallyRouted="false" />
+        <AssociationConnector Association="doctcodModel.FK_patientsmedicalrecords_patients" ManuallyRouted="false" />
+        <AssociationConnector Association="doctcodModel.FK_patientsnotes_patients" ManuallyRouted="false" />
+        <AssociationConnector Association="doctcodModel.FK_patientstreatments_patients" ManuallyRouted="false" />
+        <AssociationConnector Association="doctcodModel.FK_payments_patients" ManuallyRouted="false" />
+        <AssociationConnector Association="doctcodModel.FK_patientsattachments_patientsattachmentstypes" ManuallyRouted="false" />
+        <AssociationConnector Association="doctcodModel.FK_patientsattributes_patientsattributestypes" ManuallyRouted="false" />
+        <AssociationConnector Association="doctcodModel.FK_patientstreatments_treatments" ManuallyRouted="false" />
+        <AssociationConnector Association="doctcodModel.FK_treatments_taxes" ManuallyRouted="false" />
+        <AssociationConnector Association="doctcodModel.FK_treatments_treatmentstypes" ManuallyRouted="false" />
+        <AssociationConnector Association="doctcodModel.FK_treatmentsprices_treatments" ManuallyRouted="false" />
+        <AssociationConnector Association="doctcodModel.FK_treatmentsprices_treatmentspriceslists" ManuallyRouted="false" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

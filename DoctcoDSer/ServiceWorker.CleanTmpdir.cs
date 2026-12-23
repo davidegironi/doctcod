@@ -7,6 +7,7 @@
 using DG.DoctcoD.Helpers;
 using System;
 using System.Configuration;
+using System.IO;
 
 namespace DG.DoctcoD.Service
 {
@@ -45,16 +46,21 @@ namespace DG.DoctcoD.Service
                 string[] errors = new string[] { };
 
                 //clean the tmpdir
-                log.Info("Cleaning Temporary folder \"" + tmpdir + "\"...");
-                CleanDir.CleanTmpdir(tmpdir, doSecureDelete, -2, ref messages, ref errors);
-                foreach (string message in messages)
-                    log.Info(message);
-                foreach (string error in errors)
-                    log.Error(error);
+                if (Directory.Exists(tmpdir))
+                {
+                    log.Info("Cleaning Temporary folder \"" + tmpdir + "\"...");
+                    CleanDir.CleanTmpdir(tmpdir, doSecureDelete, -2, ref messages, ref errors);
+                    foreach (string message in messages)
+                        log.Info(message);
+                    foreach (string error in errors)
+                        log.Error(error);
+                }
+                else
+                    log.Error("Temporary folder does not exist or is inaccessible: \"" + tmpdir + "\".");
             }
-            catch
+            catch (Exception ex)
             {
-                log.Error("Exception happened running CleanTmpdir");
+                log.Error("Exception happened running CleanTmpdir", ex);
             }
         }
     }

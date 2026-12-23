@@ -1,0 +1,8 @@
+{
+  "profiles": {
+    "DoctcoDSer": {
+      "commandName": "Project",
+      "commandLineArgs": "-r"
+    }
+  }
+}

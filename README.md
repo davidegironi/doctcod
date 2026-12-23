@@ -76,6 +76,8 @@ It features a client-server architecture.
 
 ## Development
 
+For Debug builds, build DoctcoD before running DoctcoDSer separately. If no `DoctcoD.exe.config` is present beside the service, it loads the configuration and language files from DoctcoD's Debug output for the same target framework. This fallback assumes the default SDK output layout. The service resolves relative data and temporary folder paths against the directory containing the selected `DoctcoD.exe.config`; configure them to point to the existing application folders before enabling cleanup.
+
 If you want to contribute, or you found a bug, please send an e-mail to the software author.
 
 

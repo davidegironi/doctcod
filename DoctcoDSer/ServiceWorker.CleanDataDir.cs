@@ -7,6 +7,7 @@
 using DG.DoctcoD.Helpers;
 using System;
 using System.Configuration;
+using System.IO;
 
 namespace DG.DoctcoD.Service
 {
@@ -45,24 +46,34 @@ namespace DG.DoctcoD.Service
                 string[] errors = new string[] { };
 
                 //clean the patient datadir
-                log.Info("Cleaning Patient Data folder \"" + patientsDatadir + "\"...");
-                CleanDir.CleanPatientDir(patientsDatadir, doSecureDelete, ref messages, ref errors);
-                foreach (string message in messages)
-                    log.Info(message);
-                foreach (string error in errors)
-                    log.Error(error);
+                if (Directory.Exists(patientsDatadir))
+                {
+                    log.Info("Cleaning Patient Data folder \"" + patientsDatadir + "\"...");
+                    CleanDir.CleanPatientDir(patientsDatadir, doSecureDelete, ref messages, ref errors);
+                    foreach (string message in messages)
+                        log.Info(message);
+                    foreach (string error in errors)
+                        log.Error(error);
+                }
+                else
+                    log.Error("Patient Data folder does not exist or is inaccessible: \"" + patientsDatadir + "\".");
 
                 //clean the patient attachment dir
-                log.Info("Cleaning Patient Attachments folder \"" + patientsAttachmentsdir + "\"...");
-                CleanDir.CleanPatientAttachmentsDir(patientsAttachmentsdir, doSecureDelete, ref messages, ref errors);
-                foreach (string message in messages)
-                    log.Info(message);
-                foreach (string error in errors)
-                    log.Error(error);
+                if (Directory.Exists(patientsAttachmentsdir))
+                {
+                    log.Info("Cleaning Patient Attachments folder \"" + patientsAttachmentsdir + "\"...");
+                    CleanDir.CleanPatientAttachmentsDir(patientsAttachmentsdir, doSecureDelete, ref messages, ref errors);
+                    foreach (string message in messages)
+                        log.Info(message);
+                    foreach (string error in errors)
+                        log.Error(error);
+                }
+                else
+                    log.Error("Patient Attachments folder does not exist or is inaccessible: \"" + patientsAttachmentsdir + "\".");
             }
-            catch
+            catch (Exception ex)
             {
-                log.Error("Exception happened running CleanDataDir");
+                log.Error("Exception happened running CleanDataDir", ex);
             }
         }
     }

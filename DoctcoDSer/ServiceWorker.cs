@@ -70,21 +70,19 @@ namespace DG.DoctcoD.Service
             //load main configuration file
             ExeConfigurationFileMap configMap = new ExeConfigurationFileMap();
 #if DEBUG
-            if (File.Exists("DoctcoD.exe.config"))
-                configMap.ExeConfigFilename = "DoctcoD.exe.config";
-            else
-            {
-                if (File.Exists("..\\..\\..\\DoctcoD\\bin\\Debug\\DoctcoD.exe.config"))
-                    configMap.ExeConfigFilename = "..\\..\\..\\DoctcoD\\bin\\Debug\\DoctcoD.exe.config";
-                else
-                    throw new Exception("Can not load configuration file.");
-            }
-#else
-            if (File.Exists("DoctcoD.exe.config"))
-                configMap.ExeConfigFilename = "DoctcoD.exe.config";
-            else
-                throw new Exception("Can not load configuration file.");
+            string debugAppOutputDirectory = Path.GetFullPath(Path.Combine(
+                AppDomain.CurrentDomain.BaseDirectory, @"..\..\..\..\DoctcoD\bin\Debug",
+                new DirectoryInfo(AppDomain.CurrentDomain.BaseDirectory).Name));
+            string debugConfigFilename = Path.Combine(debugAppOutputDirectory, "DoctcoD.exe.config");
 #endif
+            if (File.Exists("DoctcoD.exe.config"))
+                configMap.ExeConfigFilename = "DoctcoD.exe.config";
+#if DEBUG
+            else if (File.Exists(debugConfigFilename))
+                configMap.ExeConfigFilename = debugConfigFilename;
+#endif
+            else
+                throw new FileNotFoundException("Can not load DoctcoD.exe.config. Build DoctcoD or place the configuration file alongside the service.");
             Configuration config = ConfigurationManager.OpenMappedExeConfiguration(configMap, ConfigurationUserLevel.None);
 
             //set if run at startup enabled
@@ -93,9 +91,10 @@ namespace DG.DoctcoD.Service
 #endif
 
             //load folder preferences
-            tmpdir = config.AppSettings.Settings["tmpdir"].Value;
-            patientsDatadir = config.AppSettings.Settings["patientsDatadir"].Value;
-            patientsAttachmentsdir = config.AppSettings.Settings["patientsAttachmentsdir"].Value;
+            string configDirectory = Path.GetDirectoryName(config.FilePath);
+            tmpdir = Path.GetFullPath(Path.Combine(configDirectory, config.AppSettings.Settings["tmpdir"].Value));
+            patientsDatadir = Path.GetFullPath(Path.Combine(configDirectory, config.AppSettings.Settings["patientsDatadir"].Value));
+            patientsAttachmentsdir = Path.GetFullPath(Path.Combine(configDirectory, config.AppSettings.Settings["patientsAttachmentsdir"].Value));
             doSecureDelete = Convert.ToBoolean(config.AppSettings.Settings["doSecureDelete"].Value);
 
             //load mailer preferences
@@ -120,8 +119,9 @@ namespace DG.DoctcoD.Service
                         jsontext = File.ReadAllText(languageFolder + "\\" + LanguageFilenamePrefix + config.AppSettings.Settings["language"].Value + ".json");
                     else
                     {
-                        if (File.Exists("..\\..\\..\\DoctcoD\\bin\\Debug\\" + languageFolder + "\\" + LanguageFilenamePrefix + config.AppSettings.Settings["language"].Value + ".json"))
-                            jsontext = File.ReadAllText("..\\..\\..\\DoctcoD\\bin\\Debug\\" + languageFolder + "\\" + LanguageFilenamePrefix + config.AppSettings.Settings["language"].Value + ".json");
+                        string debugLanguageFilename = Path.Combine(debugAppOutputDirectory, languageFolder, LanguageFilenamePrefix + config.AppSettings.Settings["language"].Value + ".json");
+                        if (File.Exists(debugLanguageFilename))
+                            jsontext = File.ReadAllText(debugLanguageFilename);
                     }
 #else
                     if (File.Exists(languageFolder + "\\" + LanguageFilenamePrefix + config.AppSettings.Settings["language"].Value + ".json"))
