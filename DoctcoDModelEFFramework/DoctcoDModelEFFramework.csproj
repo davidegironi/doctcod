@@ -8,7 +8,7 @@
     <ProjectGuid>{0861BB3F-C8A8-4DA3-91DB-FB9CA9D3298C}</ProjectGuid>
     <OutputType>Library</OutputType>
     <AppDesignerFolder>Properties</AppDesignerFolder>
-    <RootNamespace>DG.DoctcoD.Model.Entity</RootNamespace>
+    <RootNamespace>DG.DoctcoD.Model</RootNamespace>
     <AssemblyName>DoctcoDModelEFFramework</AssemblyName>
     <TargetFrameworkVersion>v4.6.2</TargetFrameworkVersion>
     <FileAlignment>512</FileAlignment>
@@ -54,134 +54,132 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="addressestypes.cs">
+    <Compile Include="Entity\addressestypes.cs">
       <DependentUpon>Model_doctcod.tt</DependentUpon>
     </Compile>
-    <Compile Include="appointments.cs">
+    <Compile Include="Entity\appointments.cs">
       <DependentUpon>Model_doctcod.tt</DependentUpon>
     </Compile>
-    <Compile Include="computedlines.cs">
+    <Compile Include="Entity\computedlines.cs">
       <DependentUpon>Model_doctcod.tt</DependentUpon>
     </Compile>
-    <Compile Include="contactstypes.cs">
+    <Compile Include="Entity\contactstypes.cs">
       <DependentUpon>Model_doctcod.tt</DependentUpon>
     </Compile>
-    <Compile Include="descriptiontemplatestreatments.cs">
+    <Compile Include="Entity\descriptiontemplatestreatments.cs">
       <DependentUpon>Model_doctcod.tt</DependentUpon>
     </Compile>
-    <Compile Include="doctors.cs">
+    <Compile Include="Entity\doctors.cs">
       <DependentUpon>Model_doctcod.tt</DependentUpon>
     </Compile>
-    <Compile Include="estimates.cs">
+    <Compile Include="Entity\estimates.cs">
       <DependentUpon>Model_doctcod.tt</DependentUpon>
     </Compile>
-    <Compile Include="estimatesfooters.cs">
+    <Compile Include="Entity\estimatesfooters.cs">
       <DependentUpon>Model_doctcod.tt</DependentUpon>
     </Compile>
-    <Compile Include="estimateslines.cs">
+    <Compile Include="Entity\estimateslines.cs">
       <DependentUpon>Model_doctcod.tt</DependentUpon>
     </Compile>
-    <Compile Include="invoices.cs">
+    <Compile Include="Entity\invoices.cs">
       <DependentUpon>Model_doctcod.tt</DependentUpon>
     </Compile>
-    <Compile Include="invoicesfooters.cs">
+    <Compile Include="Entity\invoicesfooters.cs">
       <DependentUpon>Model_doctcod.tt</DependentUpon>
     </Compile>
-    <Compile Include="invoiceslines.cs">
+    <Compile Include="Entity\invoiceslines.cs">
       <DependentUpon>Model_doctcod.tt</DependentUpon>
     </Compile>
-    <Compile Include="medicalrecordstypes.cs">
+    <Compile Include="Entity\medicalrecordstypes.cs">
       <DependentUpon>Model_doctcod.tt</DependentUpon>
     </Compile>
-    <Compile Include="Model_doctcod.Context.cs">
+    <Compile Include="Entity\Model_doctcod.Context.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
       <DependentUpon>Model_doctcod.Context.tt</DependentUpon>
     </Compile>
-    <Compile Include="Model_doctcod.cs">
+    <Compile Include="Entity\Model_doctcod.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
       <DependentUpon>Model_doctcod.tt</DependentUpon>
     </Compile>
-    <Compile Include="Model_doctcod.Designer.cs">
+    <Compile Include="Entity\Model_doctcod.Designer.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
       <DependentUpon>Model_doctcod.edmx</DependentUpon>
     </Compile>
-    <Compile Include="patients.cs">
+    <Compile Include="Entity\patients.cs">
       <DependentUpon>Model_doctcod.tt</DependentUpon>
     </Compile>
-    <Compile Include="patientsaddresses.cs">
+    <Compile Include="Entity\patientsaddresses.cs">
       <DependentUpon>Model_doctcod.tt</DependentUpon>
     </Compile>
-    <Compile Include="patientsattachments.cs">
+    <Compile Include="Entity\patientsattachments.cs">
       <DependentUpon>Model_doctcod.tt</DependentUpon>
     </Compile>
-    <Compile Include="patientsattachmentstypes.cs">
+    <Compile Include="Entity\patientsattachmentstypes.cs">
       <DependentUpon>Model_doctcod.tt</DependentUpon>
     </Compile>
-    <Compile Include="patientsattributes.cs">
+    <Compile Include="Entity\patientsattributes.cs">
       <DependentUpon>Model_doctcod.tt</DependentUpon>
     </Compile>
-    <Compile Include="patientsattributestypes.cs">
+    <Compile Include="Entity\patientsattributestypes.cs">
       <DependentUpon>Model_doctcod.tt</DependentUpon>
     </Compile>
-    <Compile Include="patientscontacts.cs">
+    <Compile Include="Entity\patientscontacts.cs">
       <DependentUpon>Model_doctcod.tt</DependentUpon>
     </Compile>
-    <Compile Include="patientsmedicalrecords.cs">
+    <Compile Include="Entity\patientsmedicalrecords.cs">
       <DependentUpon>Model_doctcod.tt</DependentUpon>
     </Compile>
-    <Compile Include="patientsnotes.cs">
+    <Compile Include="Entity\patientsnotes.cs">
       <DependentUpon>Model_doctcod.tt</DependentUpon>
     </Compile>
-    <Compile Include="patientstreatments.cs">
+    <Compile Include="Entity\patientstreatments.cs">
       <DependentUpon>Model_doctcod.tt</DependentUpon>
     </Compile>
-    <Compile Include="payments.cs">
+    <Compile Include="Entity\payments.cs">
       <DependentUpon>Model_doctcod.tt</DependentUpon>
     </Compile>
-    <Compile Include="paymentstypes.cs">
+    <Compile Include="Entity\paymentstypes.cs">
+      <DependentUpon>Model_doctcod.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Entity\reports.cs">
+      <DependentUpon>Model_doctcod.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Entity\rooms.cs">
+      <DependentUpon>Model_doctcod.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Entity\sysdiagrams.cs">
+      <DependentUpon>Model_doctcod.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Entity\taxes.cs">
+      <DependentUpon>Model_doctcod.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Entity\taxesdeductions.cs">
+      <DependentUpon>Model_doctcod.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Entity\treatments.cs">
+      <DependentUpon>Model_doctcod.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Entity\treatmentsprices.cs">
+      <DependentUpon>Model_doctcod.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Entity\treatmentspriceslists.cs">
+      <DependentUpon>Model_doctcod.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Entity\treatmentstypes.cs">
       <DependentUpon>Model_doctcod.tt</DependentUpon>
     </Compile>
     <Compile Include="Properties\AssemblyInfo.cs" />
-    <Compile Include="reports.cs">
-      <DependentUpon>Model_doctcod.tt</DependentUpon>
-    </Compile>
-    <Compile Include="rooms.cs">
-      <DependentUpon>Model_doctcod.tt</DependentUpon>
-    </Compile>
-    <Compile Include="sysdiagrams.cs">
-      <DependentUpon>Model_doctcod.tt</DependentUpon>
-    </Compile>
-    <Compile Include="taxes.cs">
-      <DependentUpon>Model_doctcod.tt</DependentUpon>
-    </Compile>
-    <Compile Include="taxesdeductions.cs">
-      <DependentUpon>Model_doctcod.tt</DependentUpon>
-    </Compile>
-    <Compile Include="treatments.cs">
-      <DependentUpon>Model_doctcod.tt</DependentUpon>
-    </Compile>
-    <Compile Include="treatmentsprices.cs">
-      <DependentUpon>Model_doctcod.tt</DependentUpon>
-    </Compile>
-    <Compile Include="treatmentspriceslists.cs">
-      <DependentUpon>Model_doctcod.tt</DependentUpon>
-    </Compile>
-    <Compile Include="treatmentstypes.cs">
-      <DependentUpon>Model_doctcod.tt</DependentUpon>
-    </Compile>
   </ItemGroup>
   <ItemGroup>
     <None Include="App.Config" />
-    <EntityDeploy Include="Model_doctcod.edmx">
-      <!-- Preserve the Entity.Model_doctcod resource names used by existing connection strings. -->
-      <Link>Entity\Model_doctcod.edmx</Link>
+    <EntityDeploy Include="Entity\Model_doctcod.edmx">
       <Generator>EntityModelCodeGenerator</Generator>
       <LastGenOutput>Model_doctcod.Designer.cs</LastGenOutput>
     </EntityDeploy>
-    <None Include="Model_doctcod.edmx.diagram">
+    <None Include="Entity\Model_doctcod.edmx.diagram">
       <DependentUpon>Model_doctcod.edmx</DependentUpon>
     </None>
     <None Include="packages.config" />
@@ -189,19 +187,19 @@
   <ItemGroup>
     <Service Include="{508349B6-6B84-4DF5-91F0-309BEEBAD82D}" />
   </ItemGroup>
+  <ItemGroup />
   <ItemGroup>
-    <Content Include="Model_doctcod.Context.tt">
+    <Content Include="Entity\Model_doctcod.Context.tt">
       <Generator>TextTemplatingFileGenerator</Generator>
       <DependentUpon>Model_doctcod.edmx</DependentUpon>
       <LastGenOutput>Model_doctcod.Context.cs</LastGenOutput>
     </Content>
-    <Content Include="Model_doctcod.tt">
+    <Content Include="Entity\Model_doctcod.tt">
       <Generator>TextTemplatingFileGenerator</Generator>
       <DependentUpon>Model_doctcod.edmx</DependentUpon>
       <LastGenOutput>Model_doctcod.cs</LastGenOutput>
     </Content>
   </ItemGroup>
-  <ItemGroup />
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">
     <PropertyGroup>
